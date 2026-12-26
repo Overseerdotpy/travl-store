@@ -49,13 +49,31 @@ test('press and hold drives the switch to 4.0 mm and back', async ({ page }) => 
   await expect(page.locator('#heroStage .roV')).toHaveText('0.0');
 });
 
-test('progressive blur sits over the landing page', async ({ page }) => {
+test('the first screen offers the product: a button to buy, one to configure, and a photo', async ({ page }) => {
+  for (const [width, height] of [[390, 844], [360, 640], [844, 390], [1360, 900]]) {
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    for (const el of ['.hero-ctas .btn.key', '.hero-ctas .btn:not(.key)', '.hero-photo']) {
+      await expect(page.locator(el), `${el} at ${width}x${height}`).toBeInViewport({ ratio: 0.99 });
+    }
+  }
+  await page.locator('.hero-ctas .btn:not(.key)').click();
+  await expect(page.locator('#cfg')).toBeInViewport();
+  await page.goto('/#home');
+  await page.locator('.hero-ctas .btn.key').click();
+  await expect(page).toHaveURL(/#p-board$/);
+});
+
+test('progressive blur belongs to the resting hero and never covers content while scrolling', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('#pblur i')).toHaveCount(8);
   expect(await page.locator('#pblur').evaluate((e) => e.style.opacity)).toBe('1');
-  await page.evaluate(() => scrollTo(0, 1800));
-  await page.waitForTimeout(300);
-  expect(await page.locator('#pblur').evaluate((e) => e.style.opacity)).toBe('1');
+  await page.evaluate(() => scrollTo(0, 200));
+  await expect(page.locator('#pblur')).toBeHidden();
+  await page.locator('.card [data-act="add"]').first().scrollIntoViewIfNeeded();
+  await expect(page.locator('#pblur')).toBeHidden();
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(page.locator('#pblur')).toBeVisible();
 });
 
 test.describe('reduced motion', () => {

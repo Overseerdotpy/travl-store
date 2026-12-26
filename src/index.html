@@ -24,10 +24,13 @@
   <div class="gb"><div class="gb-in bar">
     <a class="mark" href="#home" aria-label="TRAVL home">TRAVL</a>
     <nav aria-label="Main">
-      <a class="nl" href="#shop" data-nav="shop">Shop</a>
-      <a class="nl" href="story/">The story</a>
-      <button class="nl" id="snd" type="button" aria-pressed="false">Sound off</button>
-      <a class="nl" id="acct" href="#login" data-nav="account">Sign in</a>
+      <button class="nl menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks"><span class="menu-ic" aria-hidden="true"></span>Menu</button>
+      <div class="nav-links" id="navLinks">
+        <a class="nl" href="#shop" data-nav="shop">Shop</a>
+        <a class="nl" href="story/">The story</a>
+        <button class="nl" id="snd" type="button" aria-pressed="false">Sound off</button>
+        <a class="nl" id="acct" href="#login" data-nav="account">Sign in</a>
+      </div>
       <a class="nl" href="#cart" data-nav="cart" aria-label="Cart, 0 items">Cart <span class="count" id="cartCount" data-n="0" aria-hidden="true">0</span></a>
     </nav>
   </div></div>
