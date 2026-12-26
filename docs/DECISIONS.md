@@ -37,3 +37,10 @@ This is a **prototype**: there's no server, so it is not real authentication, an
 
 ## 7. Layout shift
 Lighthouse reported a layout-shift score of 0.66: the footer sat at the top of an empty page until JavaScript rendered the content, then jumped. The empty page now reserves a viewport of height until first render. Score: 0.
+
+## 8. The materials panels on phones: the photo gives way, not the tabs
+On phones the pinned panel was taller than the space left under a three-row header. It was centered, so the overflow went up and the photo covered the Aluminum, Brass and PBT tabs.
+The header is now one row with a menu button, and the panel is a column in which only the photo can shrink. Phones on their side put the copy beside the photo instead, because there isn't enough height to stack them. `tests/materials.spec.mjs` measures the gaps at seven sizes.
+
+## 9. The progressive blur stays with the hero
+The blur along the bottom edge used to last until the footer, which smeared prices and "Add to cart" while scrolling. It now fades out over the first 160 px of scroll, and the hero sits above it so its own buttons and photo stay sharp.

@@ -1,7 +1,7 @@
 # TRAVL
 
 **A concept storefront for a 75% mechanical keyboard, built around one number: 4.0 mm of travel.**
-Vanilla HTML, CSS and JavaScript. No framework, no bundler, 65 browser tests, plus a Python test suite for the asset pipeline.
+Vanilla HTML, CSS and JavaScript. No framework, no bundler, 76 browser tests, plus a Python test suite for the asset pipeline.
 
 [Live demo](https://overseerdotpy.github.io/travl-store/) · [Scroll story](https://overseerdotpy.github.io/travl-store/story/) · [Case study](https://overseerdotpy.github.io/travl-store/case-study/)
 
@@ -11,7 +11,8 @@ Vanilla HTML, CSS and JavaScript. No framework, no bundler, 65 browser tests, pl
 
 ## What it does
 
-- **Brand-name hero.** The wordmark rests at 35% opacity (65% transparent), rises in letter by letter, sweeps once with light, then follows the cursor. The subline types itself and stays on one line at every width.
+- **Brand-name hero.** The wordmark rests at 35% opacity (65% transparent), rises in letter by letter, sweeps once with light, then follows the cursor. The subline types itself and stays on one line at every width. Two buttons and a product photo sit in the same first screen, down to a 360 x 640 phone.
+- **Phone menu.** On small screens the header is one row: logo, menu button, cart. The menu closes with Escape, a tap outside, or choosing a page.
 - **Press the key.** Hold the switch and a video scrubs frame by frame while a counter reads real millimeters. At 2.0 mm it registers (with an optional synthesized click), at 4.0 mm it bottoms out.
 - **Expandable bento grid.** Panels grow on hover or via a `+` toggle (touch and keyboard). It is regression-tested against a real hover-glitch bug, see [`docs/DECISIONS.md`](docs/DECISIONS.md#4-the-bento-grid-hover-from-resting-geometry-constant-width-content-locked-rows).
 - **Pinned horizontal materials section.** Vertical scroll slides Aluminum, then Brass, then PBT, with clickable tabs. Reduced-motion visitors get a plain stacked layout.
@@ -38,7 +39,7 @@ npm start          # builds, then serves dist/ at http://localhost:4173
 
 ```bash
 npx playwright install chrome   # once: the hero clip is H.264, which Playwright's bundled Chromium can't decode
-npm test                        # builds, then runs all 65 tests
+npm test                        # builds, then runs all 76 tests
 npm run report                  # open the HTML report
 ```
 
@@ -78,16 +79,16 @@ docs/                 DECISIONS.md and screenshots
 
 ## Testing
 
-65 Playwright tests, run in real Chrome:
+76 Playwright tests, run in real Chrome:
 
 | Spec | What it proves |
 | --- | --- |
-| `home` | wordmark opacity and cursor glow, one-line subline at six widths, typing, press-and-hold scrubs the video, ripple, reduced motion, typed text never outgrows its reserved space, metadata |
+| `home` | wordmark opacity and cursor glow, one-line subline at six widths, typing, press-and-hold scrubs the video, the hero buttons and photo fit the first screen, the progressive blur clears once you scroll, ripple, reduced motion, typed text never outgrows its reserved space, metadata |
 | `shop` | cart math and tax, checkout validation, card checks, orders, accounts (hash never stored in the clear, wrong password rejected, persistence) |
 | `configurator` | key counts and prices for every layout, cord drawing, keyboard operation, configured boards survive reload and checkout |
-| `materials` | the pin, the slide positions, tabs, the pin releasing |
+| `materials` | the pin, the slide positions, tabs, the pin releasing, no overlap between header, tabs, photo and copy at seven phone and tablet sizes |
 | `bento` | content never moves on hover, rows never change height, no flip-flop at panel edges, one switch per boundary crossing, no clipped text at three widths, touch toggle |
-| `responsive` | no horizontal overflow on a phone, on every route |
+| `responsive` | no horizontal overflow on a phone, on every route; the one-row header and the phone menu |
 | `a11y` | axe-core (WCAG 2.0/2.1 A and AA) on six routes in dark and light |
 
 The bento tests were checked against the pre-fix build: they fail there with the measured numbers (content moved 20.3 px, row heights `[250, 259]`) and pass now.

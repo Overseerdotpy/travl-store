@@ -74,12 +74,11 @@ document.addEventListener('submit',async e=>{
 });
 $('#snd').addEventListener('click',()=>{soundOn=!soundOn;try{localStorage.setItem('travl.sound',soundOn?'1':'0')}catch(e){}sndLabel();click()});
 $('#skip').addEventListener('click',e=>{e.preventDefault();const a=$('#app');a.focus();a.scrollIntoView()});
-/* the footer feathers the progressive blur away as it rises into view */
-const ftEl=$('#hf');
+/* the progressive blur belongs to the resting hero: it is gone after a short scroll, so it never covers prices or buttons */
 let warpQ=false;
 function warp(){
-  warpQ=false;const r=ftEl.getBoundingClientRect();
-  const pb=$('#pblur'),h0=$('#hero0');if(pb){const o=h0?clamp(1-(innerHeight-r.top)/320,0,1):0;pb.style.opacity=o.toFixed(3);pb.style.visibility=o>.01?'visible':'hidden'}
+  warpQ=false;
+  const pb=$('#pblur'),h0=$('#hero0');if(pb){const o=h0?clamp(1-scrollY/160,0,1):0;pb.style.opacity=o.toFixed(3);pb.style.visibility=o>.01?'visible':'hidden'}
 }
 const queueWarp=()=>{if(!warpQ){warpQ=true;requestAnimationFrame(warp)}};
 addEventListener('scroll',queueWarp,{passive:true});addEventListener('resize',queueWarp);

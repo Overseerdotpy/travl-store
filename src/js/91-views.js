@@ -6,7 +6,9 @@ function card(p){
    +'<div class="row"><span class="price">'+money(p.price)+'</span><button class="btn small" type="button" data-act="add" data-id="'+p.id+'">Add to cart</button></div></article>';
 }
 V.home=()=>
- '<section class="hero0" id="hero0">'+wmHTML()+typed('p','subline','sub',SUB)+'</section>'
+ '<section class="hero0" id="hero0">'+wmHTML()
+ +'<div class="hero-row"><div class="hero-copy">'+typed('p','subline','sub',SUB)+'<div class="hero-ctas"><a class="btn key" href="#p-board">Shop the TRAVL 75</a><a class="btn" href="#build" data-act="gobuild">Build your own</a></div></div>'
+ +'<a class="hero-photo" href="#p-board">'+im('intro','')+'</a></div></section>'
  +'<div class="wrap"><div class="bento">'
  +'<div class="bprow r-a">'
  +bp({cls:'bp-copy',g:1,label:'Every millimeter, felt',body:'<div><p class="kicker">TRAVL 75 mechanical keyboard</p>'+typed('h1','','h1type','Every millimeter, felt.')+'</div><p class="lede">A 75% keyboard in CNC aluminum, built around one number: 4.0 mm of travel. Press the key to feel what that means.</p><div class="ctas"><a class="btn key" href="#p-board">Shop the TRAVL 75</a><a class="btn" href="story/">Watch the story</a></div>',more:'Eighty-two keys, one switch, and a counter that reads real travel. Hold the key beside this panel to feel it.'})
